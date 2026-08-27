@@ -1,13 +1,19 @@
 from re import search
 from pathlib import Path
+from warnings import deprecated
 
 
-def read_skip(file: Path) -> bool:
+def has_tag(file: Path, tag: str) -> bool:
     with open(file, "r", encoding="utf-8") as f:
         for line in f.readlines():
-            if search(r"#\s*skip!", line):
+            if search(f"#\\s*{tag}!", line):
                 return True
     return False
+
+
+@deprecated("use 'has_tag(.., \"skip\")' instead")
+def read_skip(file: Path) -> bool:
+    return has_tag(file, "skip")
 
 
 def read_out(file: Path) -> list[str]:
